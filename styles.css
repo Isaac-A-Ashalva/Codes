@@ -1,0 +1,293 @@
+*{
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: arial;
+}
+
+p{
+  letter-spacing: .5px;
+  font-weight: 500;
+}
+
+body{
+  position: relative;
+  width: 100%;
+  height: 100vh;
+  min-height: fit-content;
+  max-width: 1300px;
+  color: rgb(255, 255, 255);
+  background-color: rgb(0, 0, 0);
+  margin: auto;
+}
+
+body.light-mode{
+  color: black;
+  background-color: #eee;
+}
+
+.header{
+  z-index: 100;
+  background-color: white;
+  padding-top: 59px;
+  position: fixed;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 10px;
+  box-shadow: 0 1px 1px 0px rgba(255,255,100,.5);
+  width: 100%;
+  top: 0;
+  left: 0;
+
+  .logo h1{
+    color: orange;
+  }
+
+  .navbar i{
+    padding: 5px;
+    border: 1px solid rgba(0,0,0,.1);
+    border-radius: 5px;
+    cursor: pointer;
+    color: black;
+    display: none;
+  }
+  i.show{
+    display: inline-block;
+  }
+}
+
+.hero{
+  padding: 70px 3vw;
+  position: relative;
+  width: 100%;
+  height: 80vh;
+  min-height: fit-content;
+  background: url('big-robot.png') no-repeat center fixed;
+  background-size: contain;
+
+  display: flex;
+  flex-direction: column;
+  gap: 50px;
+
+  .text1{
+    position: relative;
+    z-index: 1;
+    color: dodgerblue;
+    padding-bottom: 5px;
+
+    h1{
+      font-size: clamp(50px, 20vw, 5rem);
+    }
+    p{
+      font-size: 14px;
+      letter-spacing: 1px;
+      font-weight: 800;
+    }
+  }
+
+}
+.hero::after{
+  position: absolute;
+  content: '';
+  inset: 0;
+  background-color: rgba(0,0,0,.1);
+  z-index: 0;
+}
+
+.follow{
+  position: relative;
+  width: 100%;
+  background: linear-gradient(135deg, black, black, rgba(255, 166, 0, 0.44));
+  padding: 20px 3vw;
+  text-align:center;
+  color: greenyellow;
+
+  .links{
+
+    i{
+      font-size: 20px;
+      margin-left: 10px;
+      margin-top: 10px;
+    }
+  }
+  p{
+    font-size: 12px;
+    margin-top: 10px;
+    letter-spacing: .5px;
+  }
+}
+
+
+
+.accomplishments{
+  padding: 30px 3vw;
+  position: relative;
+  height: 100vh;
+  min-height: fit-content;
+  display: flex;
+  flex-direction: column;
+
+  h1{
+    margin-left: 30px;
+  }
+
+  .line{
+    position: absolute;
+    min-width: 10px;
+    min-height: 50%;
+    background-color: rgb(115, 77, 5);
+  }
+
+  .card{
+    position: relative;
+    padding: 20px;
+    box-shadow: 0px 0px 10px orange;
+    border-radius: 20px;
+    max-width: 600px;
+    min-width: calc(200px + 10vw);
+    margin-top: 40px;
+    z-index: 1;
+
+    .arrow{
+      position: absolute;
+      width: 0;
+      z-index: -100;
+      border: 33px solid transparent;
+      border-right-color: rgb(115, 77, 5);
+      top: 50%;
+      transform: translateY(-50%);
+      left: -65px;
+    }
+
+    p{
+      max-width: 300px;
+      margin: 5px 0 20px 0;
+    }
+
+    .first{
+      margin-top: 30px;
+    }
+  }
+  .right{
+    margin-left: 35px;
+  }
+}
+
+.explore{
+  display: flex;
+  justify-content: space-around;
+  align-items: center;
+  gap: 30px;
+  padding: 70px 3vw 20px;
+
+  h1{
+    color: orange;
+  }
+
+  .icons{
+    position: relative;
+    margin-top: 20px;
+
+    img{
+      max-width: 100px;
+      width: calc(50px + 3vw);
+    }
+  }
+}
+
+.about{
+  padding: 30px 3vw;
+  position: relative;
+  background: url("jump-robot.png") no-repeat center;
+  background-size: cover;
+  height: 90vh;
+  min-height: fit-content;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+
+  *{
+    position: relative;
+    z-index: 1;
+    color: white;
+  }
+
+  .text{
+    max-width: 500px;
+  }
+
+  .action{
+    align-self: flex-end;
+
+    .btns button{
+      min-width: 150px;
+      padding: 10px;
+      font-weight: 800;
+      background-color: transparent;
+      border: 1px solid orange;
+      border-radius: 10px;
+      color: white;
+      margin-left: 10px;
+      margin-top: 10px;
+      cursor: pointer;
+      transition: all .2s;
+      letter-spacing: 1px;
+    }
+    button.btn1{
+      background-color: rgba(255, 166, 0, 0.674);
+    }
+    button:hover{
+      background-color: rgba(255, 166, 0, 0.674);
+    }
+  }
+
+}
+.about::after{
+  position: absolute;
+  content: '';
+  inset: 0;
+  z-index: 0;
+  background-color: rgba(0,0,0,.7);
+}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+@media(max-width:700px){
+  .explore{
+    flex-direction: column;
+  }
+}
+
+
+
+
+@media(min-width:900px){
+  div.accomplishments{
+    flex-direction: row;
+    justify-content: space-around;
+    min-height: unset;
+    min-height: 950px;
+    overflow: hidden;
+
+    .line{
+      min-height: 100%;
+      top: 170px;
+    }
+  }
+}
+
